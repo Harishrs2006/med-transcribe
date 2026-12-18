@@ -28,6 +28,37 @@ class Transcription:
     segments: list[Segment] = field(default_factory=list)
 
 
+SENTENCE_END = (".", "?", "!")
+
+
+def split_by_words(words, *, min_seconds=5.0, min_chars=90, max_seconds=20.0, max_chars=300):
+    """Cut one long run of speech into sentence-sized lines using word timings.
+
+    ``words`` is a list of ``(start, end, text)``. A line ends at the end of a sentence once it is
+    at least ``min_seconds`` or ``min_chars`` long, and is cut at any word once it passes
+    ``max_seconds`` or ``max_chars``. Returns a list of ``(start, end, text)``.
+    """
+    lines: list[tuple[float, float, str]] = []
+    current: list[tuple[float, float, str]] = []
+
+    def flush():
+        if current:
+            text = "".join(w[2] for w in current).strip()
+            if text:
+                lines.append((current[0][0], current[-1][1], text))
+            current.clear()
+
+    for start, end, text in words:
+        current.append((start, end, text))
+        length = sum(len(w[2]) for w in current)
+        span = end - current[0][0]
+        sentence_over = text.rstrip().endswith(SENTENCE_END)
+        if (sentence_over and (span >= min_seconds or length >= min_chars)) or span >= max_seconds or length >= max_chars:
+            flush()
+    flush()
+    return lines
+
+
 class Transcriber(Protocol):
     model_name: str
 
@@ -89,19 +120,25 @@ class WhisperTranscriber:
             vad_parameters={"min_silence_duration_ms": 500},
             # Feeding earlier text back in can make Whisper repeat itself on long recordings.
             condition_on_previous_text=False,
+            word_timestamps=True,  # lets long runs of speech be cut into sentence-sized lines
         )
-        segments = [
-            Segment(
-                id=i,
-                start=round(s.start, 2),
-                end=round(s.end, 2),
-                text=s.text.strip(),
-                avg_logprob=None if s.avg_logprob is None else round(s.avg_logprob, 3),
-                no_speech_prob=None if s.no_speech_prob is None else round(s.no_speech_prob, 3),
-            )
-            for i, s in enumerate(raw_segments)
-            if s.text.strip()
-        ]
+        segments: list[Segment] = []
+        for raw in raw_segments:
+            if not raw.text.strip():
+                continue
+            words = [(w.start, w.end, w.word) for w in (raw.words or [])]
+            pieces = split_by_words(words) if words else [(raw.start, raw.end, raw.text.strip())]
+            for start, end, text in pieces:
+                segments.append(
+                    Segment(
+                        id=len(segments),
+                        start=round(start, 2),
+                        end=round(end, 2),
+                        text=text,
+                        avg_logprob=None if raw.avg_logprob is None else round(raw.avg_logprob, 3),
+                        no_speech_prob=None if raw.no_speech_prob is None else round(raw.no_speech_prob, 3),
+                    )
+                )
         return Transcription(
             language=info.language,
             language_probability=round(info.language_probability, 3),

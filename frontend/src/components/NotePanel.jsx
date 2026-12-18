@@ -83,8 +83,8 @@ export default function NotePanel({ encounterId, note, segments, onCreated, onSe
               )}
             </div>
           ))}
-          {content.medicines.length > 0 && (
-            <p><strong>Medicines mentioned:</strong> {content.medicines.map((m) => m.term).join(", ")}</p>
+          {[["Medicines", content.medicines], ["Conditions and symptoms", content.conditions], ["Tests", content.tests]].map(
+            ([label, list]) => list?.length > 0 && <p key={label}><strong>{label} mentioned:</strong> {list.map((m) => m.term).join(", ")}</p>,
           )}
           <div className="row">
             <button type="button" className="secondary" onClick={copy}>{copied ? "Downloaded" : "Download as text"}</button>

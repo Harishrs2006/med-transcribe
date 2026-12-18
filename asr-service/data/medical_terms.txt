@@ -1,9 +1,11 @@
 # Medical vocabulary used to (1) bias the speech model and (2) correct near-miss spellings.
 # One term per line. Lines starting with # are comments. Terms may have several words.
+# A comment of the form "# --- [kind] Title" sets the kind (medicine, condition, symptom, test)
+# for the terms that follow it; the note feature uses this to label what was mentioned.
 # This is a starter list of common primary-care terms (British and American spellings).
 # It is not a clinical reference and must not be used to make clinical decisions.
 
-# --- Pain relief and anti-inflammatories
+# --- [medicine] Pain relief and anti-inflammatories
 paracetamol
 acetaminophen
 ibuprofen
@@ -17,7 +19,7 @@ morphine
 gabapentin
 pregabalin
 
-# --- Antibiotics, antivirals, antifungals
+# --- [medicine] Antibiotics, antivirals, antifungals
 amoxicillin
 co-amoxiclav
 flucloxacillin
@@ -37,7 +39,7 @@ clotrimazole
 aciclovir
 oseltamivir
 
-# --- Diabetes and endocrine
+# --- [medicine] Diabetes and endocrine
 metformin
 gliclazide
 sitagliptin
@@ -49,7 +51,7 @@ carbimazole
 prednisolone
 hydrocortisone
 
-# --- Heart, blood pressure, cholesterol, blood thinners
+# --- [medicine] Heart, blood pressure, cholesterol, blood thinners
 amlodipine
 ramipril
 lisinopril
@@ -76,7 +78,7 @@ amiodarone
 glyceryl trinitrate
 nitroglycerin
 
-# --- Stomach and bowel
+# --- [medicine] Stomach and bowel
 omeprazole
 lansoprazole
 pantoprazole
@@ -91,7 +93,7 @@ domperidone
 buscopan
 hyoscine
 
-# --- Lungs and allergy
+# --- [medicine] Lungs and allergy
 salbutamol
 albuterol
 beclometasone
@@ -104,7 +106,7 @@ cetirizine
 chlorphenamine
 fexofenadine
 
-# --- Mental health, sleep, nerves
+# --- [medicine] Mental health, sleep, nerves
 sertraline
 citalopram
 escitalopram
@@ -121,7 +123,7 @@ levetiracetam
 sodium valproate
 sumatriptan
 
-# --- Other common medicines
+# --- [medicine] Other common medicines
 tamsulosin
 finasteride
 sildenafil
@@ -138,7 +140,7 @@ ferrous sulfate
 cyanocobalamin
 vitamin D
 
-# --- Heart and circulation conditions
+# --- [condition] Heart and circulation conditions
 hypertension
 hypotension
 angina
@@ -153,7 +155,7 @@ hypercholesterolaemia
 hypercholesterolemia
 peripheral vascular disease
 
-# --- Chest and breathing
+# --- [condition] Chest and breathing
 asthma
 bronchitis
 pneumonia
@@ -169,7 +171,7 @@ pleurisy
 chronic obstructive pulmonary disease
 COPD
 
-# --- Stomach, bowel, liver, kidney
+# --- [condition] Stomach, bowel, liver, kidney
 gastroenteritis
 gastro-oesophageal reflux
 dyspepsia
@@ -200,7 +202,7 @@ urinary tract infection
 kidney stones
 nephrotic syndrome
 
-# --- Hormones and blood
+# --- [condition] Hormones and blood
 diabetes mellitus
 hypothyroidism
 hyperthyroidism
@@ -211,7 +213,7 @@ sickle cell disease
 leukaemia
 lymphoma
 
-# --- Bones, joints, muscles
+# --- [condition] Bones, joints, muscles
 osteoarthritis
 rheumatoid arthritis
 osteoporosis
@@ -223,7 +225,7 @@ bursitis
 carpal tunnel syndrome
 polymyalgia rheumatica
 
-# --- Brain, nerves, mind
+# --- [condition] Brain, nerves, mind
 migraine
 epilepsy
 stroke
@@ -241,7 +243,7 @@ insomnia
 schizophrenia
 bipolar disorder
 
-# --- Skin, eyes, ears, throat
+# --- [condition] Skin, eyes, ears, throat
 eczema
 psoriasis
 urticaria
@@ -260,7 +262,7 @@ sinusitis
 laryngitis
 rhinitis
 
-# --- Women's and children's health
+# --- [condition] Women's and children's health
 endometriosis
 polycystic ovary syndrome
 menorrhagia
@@ -273,7 +275,7 @@ bronchiolitis
 chickenpox
 measles
 
-# --- Symptoms and signs
+# --- [symptom] Symptoms and signs
 nausea
 vomiting
 pyrexia
@@ -288,7 +290,7 @@ dizziness
 photophobia
 anorexia
 
-# --- Tests and examinations
+# --- [test] Tests and examinations
 electrocardiogram
 ECG
 spirometry

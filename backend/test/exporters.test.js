@@ -54,11 +54,15 @@ test("note text marks unverified bullets", () => {
   const text = noteToText({
     sections: { subjective: [{ text: "Cough", supported: true }, { text: "Asthma", supported: false }], objective: [], assessment: [], plan: [] },
     medicines: [{ term: "amoxicillin" }],
+    conditions: [{ term: "cough" }],
+    tests: [],
     disclaimer: "Review first.",
   });
   assert.match(text, /- Cough\n/);
   assert.match(text, /- Asthma {2}\[UNVERIFIED\]/);
   assert.match(text, /Medicines mentioned: amoxicillin/);
+  assert.match(text, /Conditions and symptoms mentioned: cough/);
+  assert.doesNotMatch(text, /Tests mentioned/);
 });
 
 test("sniffAudio recognises containers and rejects other files", () => {

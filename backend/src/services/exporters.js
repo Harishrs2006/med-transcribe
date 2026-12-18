@@ -102,7 +102,11 @@ function noteToText(note) {
     for (const b of bullets) lines.push(`  - ${b.text}${b.supported ? "" : "  [UNVERIFIED]"}`);
     lines.push("");
   }
-  if (note.medicines?.length) lines.push("Medicines mentioned: " + note.medicines.map((m) => m.term).join(", "), "");
+  const mention = (label, list) => list?.length && lines.push(`${label}: ${list.map((m) => m.term).join(", ")}`);
+  mention("Medicines mentioned", note.medicines);
+  mention("Conditions and symptoms mentioned", note.conditions);
+  mention("Tests mentioned", note.tests);
+  if (note.medicines?.length || note.conditions?.length || note.tests?.length) lines.push("");
   lines.push(note.disclaimer);
   return lines.join("\n") + "\n";
 }

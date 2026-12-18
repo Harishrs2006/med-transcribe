@@ -75,13 +75,20 @@ function extractiveNote(segments, terms = []) {
     }
   }
 
-  const medicines = [];
-  for (const term of terms) {
+  // Terms the speaker mentioned, grouped by kind. A plain string counts as a medicine.
+  const mentioned = { medicine: [], condition: [], test: [] };
+  for (const entry of terms) {
+    const { term, kind } = typeof entry === "string" ? { term: entry, kind: "medicine" } : entry;
+    const group = kind === "symptom" ? "condition" : kind;
+    if (!mentioned[group]) continue;
     const re = new RegExp(`(?<![\\w-])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, "i");
     const sources = segments.filter((s) => re.test(s.text)).map((s) => s.idx);
-    if (sources.length) medicines.push({ term, sources });
+    if (sources.length) mentioned[group].push({ term, sources });
   }
-  return { sections, medicines };
+  const medicines = mentioned.medicine;
+  const conditions = mentioned.condition;
+  const tests = mentioned.test;
+  return { sections, medicines, conditions, tests };
 }
 
 // --- language-model providers -------------------------------------------------------------
@@ -156,10 +163,12 @@ async function generateNote({ provider = "extractive", segments, terms = [], con
   const byIdx = new Map(segments.map((s) => [s.idx, s.text]));
   let sections;
   let medicines = [];
+  let conditions = [];
+  let tests = [];
   const warnings = [];
 
   if (provider === "extractive") {
-    ({ sections, medicines } = extractiveNote(segments, terms));
+    ({ sections, medicines, conditions, tests } = extractiveNote(segments, terms));
   } else if (provider === "ollama" || provider === "gemini") {
     const prompt = buildPrompt(segments);
     const raw = provider === "ollama" ? await callOllama(prompt, config, fetchImpl) : await callGemini(prompt, config, fetchImpl);
@@ -168,7 +177,7 @@ async function generateNote({ provider = "extractive", segments, terms = [], con
     } catch {
       throw new Error("The language model did not return a note in the expected format");
     }
-    ({ medicines } = extractiveNote(segments, terms));
+    ({ medicines, conditions, tests } = extractiveNote(segments, terms));
   } else {
     throw new Error(`Unknown note provider: ${provider}`);
   }
@@ -194,6 +203,8 @@ async function generateNote({ provider = "extractive", segments, terms = [], con
     disclaimer: "Draft generated from a transcript. A clinician must review it before it is used.",
     sections,
     medicines,
+    conditions,
+    tests,
     warnings,
   };
 }

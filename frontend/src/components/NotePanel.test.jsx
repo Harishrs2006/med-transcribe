@@ -22,6 +22,8 @@ const note = {
       plan: [],
     },
     medicines: [{ term: "amoxicillin", sources: [3] }],
+    conditions: [{ term: "chest infection", sources: [3] }],
+    tests: [],
   },
 };
 
@@ -44,7 +46,9 @@ describe("NotePanel", () => {
     expect(screen.getByText("History of asthma").closest("li")).toHaveClass("unverified");
     expect(screen.getByText("Likely chest infection").closest("li")).not.toHaveClass("unverified");
     expect(screen.getByText(/Unverified: not found in the transcript/)).toBeInTheDocument();
-    expect(screen.getByText(/amoxicillin/)).toBeInTheDocument();
+    expect(screen.getByText("amoxicillin")).toBeInTheDocument();
+    expect(screen.getByText("chest infection")).toBeInTheDocument();
+    expect(screen.queryByText(/Tests mentioned/)).not.toBeInTheDocument();
   });
 
   it("lets the reader jump to the source of a bullet", async () => {

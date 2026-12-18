@@ -13,12 +13,21 @@ const segments = [
 ];
 
 test("extractive note sorts sentences into sections and cites segments", async () => {
-  const note = await generateNote({ provider: "extractive", segments, terms: ["amoxicillin", "metformin"] });
+  const terms = [
+    { term: "amoxicillin", kind: "medicine" },
+    { term: "metformin", kind: "medicine" },
+    { term: "chest infection", kind: "condition" },
+    { term: "cough", kind: "symptom" },
+    { term: "ECG", kind: "test" },
+  ];
+  const note = await generateNote({ provider: "extractive", segments, terms });
   assert.equal(note.sections.subjective[0].sources[0], 1);
   assert.match(note.sections.objective.map((b) => b.text).join(" "), /38\.5/);
   assert.match(note.sections.assessment[0].text, /chest infection/);
   assert.match(note.sections.plan.map((b) => b.text).join(" "), /amoxicillin/);
   assert.deepEqual(note.medicines, [{ term: "amoxicillin", sources: [4] }]);
+  assert.deepEqual(note.conditions, [{ term: "chest infection", sources: [3] }, { term: "cough", sources: [1] }]);
+  assert.deepEqual(note.tests, []);
 });
 
 test("questions are not treated as findings", () => {
