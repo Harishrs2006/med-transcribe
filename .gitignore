@@ -22,3 +22,9 @@ eval/results/*.wav
 
 # Runtime data (recordings, database)
 backend/data/
+
+# Local test data, transcript caches and helper scripts
+eval/cache/
+eval/e2e-data/
+eval/seed_demo.mjs
+eval/*.log
