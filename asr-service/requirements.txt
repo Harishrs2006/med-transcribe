@@ -1,0 +1,8 @@
+# Speech service runtime
+faster-whisper==1.2.1
+av>=16,<19            # PyAV 19 breaks faster-whisper 1.2.1 (unexpected keyword 'metadata_errors')
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+rapidfuzz>=3.9
+wordfreq>=3.1

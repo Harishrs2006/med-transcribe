@@ -1,0 +1,311 @@
+# Medical vocabulary used to (1) bias the speech model and (2) correct near-miss spellings.
+# One term per line. Lines starting with # are comments. Terms may have several words.
+# This is a starter list of common primary-care terms (British and American spellings).
+# It is not a clinical reference and must not be used to make clinical decisions.
+
+# --- Pain relief and anti-inflammatories
+paracetamol
+acetaminophen
+ibuprofen
+naproxen
+diclofenac
+aspirin
+codeine
+co-codamol
+tramadol
+morphine
+gabapentin
+pregabalin
+
+# --- Antibiotics, antivirals, antifungals
+amoxicillin
+co-amoxiclav
+flucloxacillin
+penicillin
+phenoxymethylpenicillin
+cefalexin
+clarithromycin
+azithromycin
+erythromycin
+doxycycline
+trimethoprim
+nitrofurantoin
+ciprofloxacin
+metronidazole
+fluconazole
+clotrimazole
+aciclovir
+oseltamivir
+
+# --- Diabetes and endocrine
+metformin
+gliclazide
+sitagliptin
+empagliflozin
+dapagliflozin
+insulin
+levothyroxine
+carbimazole
+prednisolone
+hydrocortisone
+
+# --- Heart, blood pressure, cholesterol, blood thinners
+amlodipine
+ramipril
+lisinopril
+losartan
+candesartan
+bisoprolol
+atenolol
+propranolol
+metoprolol
+bendroflumethiazide
+furosemide
+spironolactone
+indapamide
+atorvastatin
+simvastatin
+rosuvastatin
+ezetimibe
+warfarin
+apixaban
+rivaroxaban
+clopidogrel
+digoxin
+amiodarone
+glyceryl trinitrate
+nitroglycerin
+
+# --- Stomach and bowel
+omeprazole
+lansoprazole
+pantoprazole
+famotidine
+ranitidine
+loperamide
+lactulose
+senna
+ondansetron
+metoclopramide
+domperidone
+buscopan
+hyoscine
+
+# --- Lungs and allergy
+salbutamol
+albuterol
+beclometasone
+budesonide
+fluticasone
+montelukast
+tiotropium
+loratadine
+cetirizine
+chlorphenamine
+fexofenadine
+
+# --- Mental health, sleep, nerves
+sertraline
+citalopram
+escitalopram
+fluoxetine
+mirtazapine
+amitriptyline
+venlafaxine
+diazepam
+lorazepam
+zopiclone
+carbamazepine
+lamotrigine
+levetiracetam
+sodium valproate
+sumatriptan
+
+# --- Other common medicines
+tamsulosin
+finasteride
+sildenafil
+tadalafil
+allopurinol
+colchicine
+methotrexate
+hydroxychloroquine
+tamoxifen
+anastrozole
+alendronic acid
+folic acid
+ferrous sulfate
+cyanocobalamin
+vitamin D
+
+# --- Heart and circulation conditions
+hypertension
+hypotension
+angina
+myocardial infarction
+atrial fibrillation
+heart failure
+deep vein thrombosis
+pulmonary embolism
+palpitations
+arrhythmia
+hypercholesterolaemia
+hypercholesterolemia
+peripheral vascular disease
+
+# --- Chest and breathing
+asthma
+bronchitis
+pneumonia
+bronchiectasis
+emphysema
+tuberculosis
+dyspnoea
+dyspnea
+wheeze
+haemoptysis
+hemoptysis
+pleurisy
+chronic obstructive pulmonary disease
+COPD
+
+# --- Stomach, bowel, liver, kidney
+gastroenteritis
+gastro-oesophageal reflux
+dyspepsia
+gastritis
+diverticulitis
+irritable bowel syndrome
+coeliac disease
+Crohn's disease
+ulcerative colitis
+appendicitis
+gallstones
+cholecystitis
+pancreatitis
+hepatitis
+cirrhosis
+jaundice
+haemorrhoids
+constipation
+diarrhoea
+diarrhea
+melaena
+haematuria
+hematuria
+dysuria
+pyelonephritis
+cystitis
+urinary tract infection
+kidney stones
+nephrotic syndrome
+
+# --- Hormones and blood
+diabetes mellitus
+hypothyroidism
+hyperthyroidism
+anaemia
+anemia
+thalassaemia
+sickle cell disease
+leukaemia
+lymphoma
+
+# --- Bones, joints, muscles
+osteoarthritis
+rheumatoid arthritis
+osteoporosis
+gout
+sciatica
+fibromyalgia
+tendonitis
+bursitis
+carpal tunnel syndrome
+polymyalgia rheumatica
+
+# --- Brain, nerves, mind
+migraine
+epilepsy
+stroke
+transient ischaemic attack
+Parkinson's disease
+multiple sclerosis
+dementia
+neuropathy
+vertigo
+tinnitus
+syncope
+depression
+anxiety
+insomnia
+schizophrenia
+bipolar disorder
+
+# --- Skin, eyes, ears, throat
+eczema
+psoriasis
+urticaria
+cellulitis
+impetigo
+shingles
+scabies
+acne
+rosacea
+conjunctivitis
+glaucoma
+cataract
+otitis media
+tonsillitis
+sinusitis
+laryngitis
+rhinitis
+
+# --- Women's and children's health
+endometriosis
+polycystic ovary syndrome
+menorrhagia
+dysmenorrhoea
+pre-eclampsia
+contraception
+mastitis
+croup
+bronchiolitis
+chickenpox
+measles
+
+# --- Symptoms and signs
+nausea
+vomiting
+pyrexia
+lethargy
+malaise
+oedema
+edema
+pruritus
+tachycardia
+bradycardia
+dizziness
+photophobia
+anorexia
+
+# --- Tests and examinations
+electrocardiogram
+ECG
+spirometry
+peak flow
+HbA1c
+full blood count
+C-reactive protein
+urea and electrolytes
+thyroid function test
+liver function test
+urinalysis
+chest X-ray
+ultrasound
+CT scan
+MRI scan
+endoscopy
+colonoscopy
+biopsy
+blood pressure
+cholesterol

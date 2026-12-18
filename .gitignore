@@ -4,3 +4,18 @@ dist/
 *.log
 backend/uploads/*
 !backend/uploads/.gitignore
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Downloaded evaluation audio and model caches (never commit recordings)
+eval/data/
+eval/results/*.wav
+*.wav
+*.ogg
+*.mp3
+*.m4a
+*.webm
