@@ -19,3 +19,6 @@ eval/results/*.wav
 *.mp3
 *.m4a
 *.webm
+
+# Runtime data (recordings, database)
+backend/data/
