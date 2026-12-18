@@ -30,6 +30,28 @@ test("extractive note sorts sentences into sections and cites segments", async (
   assert.deepEqual(note.tests, []);
 });
 
+test("a sentence that runs across lines is rejoined and cites every line it touches", () => {
+  const split = [
+    { idx: 0, text: "If you mention the tummy pain, you mention diarrhea," },
+    { idx: 1, text: "you mention the vomiting. I have had a cough for three days." },
+  ];
+  const { sections } = extractiveNote(split);
+  assert.equal(sections.subjective[0].text, "If you mention the tummy pain, you mention diarrhea, you mention the vomiting.");
+  assert.deepEqual(sections.subjective[0].sources, [0, 1]);
+  assert.deepEqual(sections.subjective[1].sources, [1]);
+});
+
+test("decimal numbers do not end a sentence and filler words are dropped", () => {
+  const { sections } = extractiveNote([{ idx: 0, text: "Okay, so your temperature is 38.5 degrees today." }]);
+  assert.equal(sections.objective[0].text, "Your temperature is 38.5 degrees today.");
+});
+
+test("bullets made from filler-trimmed sentences still pass the grounding check", async () => {
+  const note = await generateNote({ provider: "extractive", segments: [{ idx: 0, text: "Okay, and you've had a dry cough for three days." }] });
+  assert.equal(note.sections.subjective[0].supported, true);
+  assert.equal(note.warnings.length, 0);
+});
+
 test("questions are not treated as findings", () => {
   const { sections } = extractiveNote([{ idx: 0, text: "Do you have any pain or a cough?" }]);
   assert.equal(Object.values(sections).flat().length, 0);

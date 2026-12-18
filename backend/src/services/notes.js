@@ -60,19 +60,42 @@ function groundBullet(text, sourceTexts) {
   };
 }
 
-function sentencesOf(text) {
-  return text.split(/(?<=[.?!])\s+/).map((s) => s.trim()).filter((s) => s.length > 2);
+const FILLER = /^(?:(?:okay|ok|right|so|and|but|well|yeah|yes|alright|now|um|uh|erm)\b[,.]?\s*)+/i;
+
+/**
+ * Join the transcript lines back into continuous text and split it into real sentences.
+ * Whisper starts a new line wherever it likes, so a sentence can run across several lines;
+ * each sentence keeps the numbers of every line it touches as its sources.
+ */
+function sentenceUnits(segments) {
+  let text = "";
+  const spans = [];
+  for (const seg of segments) {
+    const t = seg.text.trim();
+    if (!t) continue;
+    if (text) text += " ";
+    spans.push({ from: text.length, to: text.length + t.length, idx: seg.idx });
+    text += t;
+  }
+  const units = [];
+  // A sentence ends at . ? or ! followed by a space or the end, so "38.5" stays in one piece.
+  for (const match of text.matchAll(/\S[\s\S]*?(?:[.?!]+(?=\s|$)|$)/g)) {
+    const end = match.index + match[0].length;
+    const cleaned = match[0].trim().replace(FILLER, "").trim();
+    if (cleaned.length < 3) continue;
+    const sources = spans.filter((sp) => sp.from < end && sp.to > match.index).map((sp) => sp.idx);
+    units.push({ text: cleaned.charAt(0).toUpperCase() + cleaned.slice(1), sources });
+  }
+  return units;
 }
 
 /** Rule-based draft. Each sentence goes to the first section whose cue it matches. */
 function extractiveNote(segments, terms = []) {
   const sections = Object.fromEntries(SECTIONS.map((s) => [s, []]));
-  for (const seg of segments) {
-    for (const sentence of sentencesOf(seg.text)) {
-      if (sentence.endsWith("?") && !CUES.plan.test(sentence)) continue; // questions are not findings
-      const section = ["plan", "objective", "assessment", "subjective"].find((name) => CUES[name].test(sentence));
-      if (section) sections[section].push({ text: sentence, sources: [seg.idx] });
-    }
+  for (const unit of sentenceUnits(segments)) {
+    if (unit.text.endsWith("?") && !CUES.plan.test(unit.text)) continue; // questions are not findings
+    const section = ["plan", "objective", "assessment", "subjective"].find((name) => CUES[name].test(unit.text));
+    if (section) sections[section].push(unit);
   }
 
   // Terms the speaker mentioned, grouped by kind. A plain string counts as a medicine.

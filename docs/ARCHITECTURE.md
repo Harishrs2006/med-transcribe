@@ -28,8 +28,10 @@ Three programs, each testable on its own:
    outside any public folder, and creates a row with status `queued`. It answers `202` straight away.
 2. The **worker** (in the API process) takes the oldest queued recording, marks it `processing`, and sends the file to
    the speech service together with a list of terms: the patient's medicines first, then anything typed in.
-3. The speech service transcribes with the medical term list as Whisper's initial prompt, then fixes near-miss
-   spellings and returns segments plus a list of every correction (text, position, score).
+3. The speech service transcribes with the medical term list as Whisper's initial prompt. Whisper sometimes returns one
+   very long block, so word timings are used to cut it into sentence-sized lines (`split_by_words`), which keeps click-to-play
+   and editing usable. It then fixes near-miss spellings and returns the lines plus a list of every correction
+   (text, position, score).
 4. The API stores segments and corrections in one transaction and sets the status to `done`.
 5. The browser polls every 3 seconds while the status is `queued` or `processing`.
 
@@ -72,6 +74,11 @@ real patient information.
 
 See [RESEARCH.md](RESEARCH.md) section 4. In short: bullets carry source line numbers, a grounding check flags any
 bullet its sources do not support (and any number not in them), and flagged bullets stay visible.
+
+The rule-based writer first rejoins the transcript lines into continuous text and splits it into real sentences, because
+Whisper starts new lines wherever it likes. Each sentence keeps the numbers of every line it spans, so one bullet can cite
+several lines. Leading filler ("okay, so") is dropped and questions are skipped. Medicines, conditions and tests that were
+mentioned are listed separately, using the kind recorded for each term in `medical_terms.txt`.
 
 ## Deployment
 
