@@ -15,6 +15,7 @@ RESULTS = ROOT / "eval" / "results"
 OUT = ROOT / "docs" / "EVALUATION.md"
 VARIANTS = [
     ("plain", "Whisper alone"),
+    ("plain+fix", "+ spelling fix (shipped default)"),
     ("vocab", "+ medical term prompt"),
     ("vocab+fix", "+ prompt + spelling fix"),
 ]
@@ -39,20 +40,25 @@ def summary_table(reports: list[dict]) -> str:
 
 
 def speed_table(reports: list[dict]) -> str:
-    rows = ["| Model | Audio decoded | Speed (with prompt) |", "| --- | --- | --- |"]
+    rows = ["| Model | Audio decoded | Speed |", "| --- | --- | --- |"]
     for r in reports:
         rows.append(f"| `{r['model']}` | {r['audio_minutes']} min | {r['speed_x_realtime']}x real time |")
     return "\n".join(rows)
 
 
 def track_table(report: dict) -> str:
-    rows = ["| Track | Words | WER alone | WER + prompt | Terms alone | Terms + prompt + fix |", "| --- | --- | --- | --- | --- | --- |"]
+    rows = ["| Track | Words | WER alone | WER + prompt | Terms alone | Terms + fix | Terms + prompt |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for t in report["tracks_detail"]:
         rows.append(
             f"| {t['track']} | {t['reference_words']} | {pct(t['plain']['wer'])} | {pct(t['vocab']['wer'])} | "
-            f"{t['plain']['terms_found']}/{t['plain']['terms_total']} | {t['vocab+fix']['terms_found']}/{t['vocab+fix']['terms_total']} |"
+            f"{t['plain']['terms_found']}/{t['plain']['terms_total']} | {t['plain+fix']['terms_found']}/{t['plain+fix']['terms_total']} | "
+            f"{t['vocab']['terms_found']}/{t['vocab']['terms_total']} |"
         )
     return "\n".join(rows)
+
+
+def worst_prompt_track(report: dict) -> dict:
+    return max(report["tracks_detail"], key=lambda t: t["vocab"]["wer"] - t["plain"]["wer"])
 
 
 def changes(report: dict) -> str:
@@ -103,16 +109,46 @@ def main() -> None:
         "",
         speed_table(reports),
         "",
+        "Speed is audio length divided by decoding time. It was measured during long runs that shared the CPU with other work",
+        "(and the laptop slept during one of them, so the unreliable timings for the runs without the prompt are not used), so treat it",
+        "as a lower bound. Quiet end-to-end tests of the whole system on a 7.6 minute recording took 24 seconds with `base.en` and",
+        "58 seconds with `small.en` (including loading the model).",
+        "",
         "## What this shows",
         "",
     ]
     for r in reports:
-        p, v, f = r["summary"]["plain"], r["summary"]["vocab"], r["summary"]["vocab+fix"]
+        sm = r["summary"]
         parts.append(
-            f"- **`{r['model']}`:** WER {pct(p['wer'])} alone, {pct(v['wer'])} with the prompt, {pct(f['wer'])} with the spelling fix. "
-            f"Term recall {p['terms_found']}/{p['terms_total']} → {v['terms_found']}/{v['terms_total']} → {f['terms_found']}/{f['terms_total']}. "
-            f"The prompt changed WER per track: {changes(r)}. Spelling fixes applied: {fixes(r)}."
+            f"- **`{r['model']}`:** WER {pct(sm['plain']['wer'])} alone, {pct(sm['plain+fix']['wer'])} with the spelling fix, "
+            f"{pct(sm['vocab']['wer'])} with the prompt. Medical terms found: {sm['plain']['terms_found']}/{sm['plain']['terms_total']} alone, "
+            f"{sm['plain+fix']['terms_found']} with the fix, {sm['vocab']['terms_found']} with the prompt, {sm['vocab+fix']['terms_found']} with both. "
+            f"The prompt changed WER per track: {changes(r)}. Spelling fixes applied to the plain output: {fixes(r)}."
         )
+    small = next((r for r in reports if r["model"] == "small.en"), None)
+    base = next((r for r in reports if r["model"] == "base.en"), None)
+    if small and base:
+        w = worst_prompt_track(small)
+        parts += [
+            "",
+            "## What was decided from these results",
+            "",
+            f"1. **Default model is now `small.en`.** Against `base.en` it lowers WER from {pct(base['summary']['plain']['wer'])} to "
+            f"{pct(small['summary']['plain']['wer'])} and finds more medical terms ({small['summary']['plain']['terms_found']} against "
+            f"{base['summary']['plain']['terms_found']} of {small['summary']['plain']['terms_total']}), at {small['speed_x_realtime']}x real time "
+            f"instead of {base['speed_x_realtime']}x. That is roughly {60 / small['speed_x_realtime'] * 7.6:.0f} seconds or less for a 7.6 minute consultation on this laptop.",
+            f"2. **The medical term prompt is off by default.** With `small.en` it *lowered* term recall "
+            f"({small['summary']['plain']['terms_found']} to {small['summary']['vocab']['terms_found']}) and on `{w['track']}` it pushed WER from "
+            f"{pct(w['plain']['wer'])} to {pct(w['vocab']['wer'])}: the model wrote {w['hyp_words']['vocab']} words for a {w['reference_words']}-word "
+            f"reply ({w['hyp_words']['plain']} without the prompt), skipping the start of what the patient said. The prompt can still be switched on "
+            "per request, because it did rescue individual words such as \"paracetamol\" with the smaller model.",
+            "3. **The spelling fix stays on.** It only touches words that are not normal English, it never raised the error rate or lost a medical "
+            "term on any of the 12 tracks for either model, and every change is logged and reversible. Its effect is small: "
+            f"{small['total_corrections']} correction with `small.en` and {base['total_corrections']} with `base.en`.",
+            "",
+            "This is the reverse of the original plan, which assumed the prompt would be the main gain. It is recorded here because the "
+            "measurement, not the plan, decides what ships.",
+        ]
     parts += [
         "",
         "## How much to trust it",
@@ -162,6 +198,35 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(parts), encoding="utf-8")
     print(f"wrote {OUT}")
+    update_readme(reports)
+
+
+def update_readme(reports: list[dict]) -> None:
+    """Refresh the results table between the markers in README.md."""
+    readme = ROOT / "README.md"
+    start, end = "<!-- eval:start -->", "<!-- eval:end -->"
+    text = readme.read_text(encoding="utf-8")
+    if start not in text or end not in text:
+        return
+    block = "\n".join(
+        [
+            start,
+            "",
+            summary_table(reports),
+            "",
+            speed_table(reports),
+            "",
+            f"Word error rate: lower is better. Medical-term recall: higher is better. The shipped default is `small.en` with the spelling fix. {reports[0]['tracks']} tracks, "
+            f"{reports[0]['reference_words']:,} words, {reports[0]['summary']['plain']['terms_total']} medical-term occurrences. "
+            "Full method, per-track results and the errors themselves are in [docs/EVALUATION.md](docs/EVALUATION.md).",
+            "",
+            end,
+        ]
+    )
+    head, rest = text.split(start, 1)
+    _, tail = rest.split(end, 1)
+    readme.write_text(head + block + tail, encoding="utf-8")
+    print(f"updated {readme.name}")
 
 
 if __name__ == "__main__":

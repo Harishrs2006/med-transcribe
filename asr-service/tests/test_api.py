@@ -60,17 +60,27 @@ def test_correction_can_be_switched_off():
     assert body["corrections"] == []
 
 
-def test_vocabulary_prompt_is_sent_and_can_be_switched_off():
+def test_vocabulary_prompt_is_off_by_default_and_can_be_switched_on():
     client, fake = client_for()
     post_audio(client)
+    post_audio(client, use_vocabulary="true")
     post_audio(client, use_vocabulary="false")
-    assert "metformin" in fake.calls[0]["prompt"]
+    assert fake.calls[0]["prompt"] is None
+    assert "metformin" in fake.calls[1]["prompt"]
+    assert fake.calls[2]["prompt"] is None
+
+
+def test_server_setting_can_turn_the_prompt_on_for_every_request():
+    client, fake = client_for(use_prompt=True)
+    post_audio(client)
+    post_audio(client, use_vocabulary="false")
+    assert fake.calls[0]["prompt"] is not None
     assert fake.calls[1]["prompt"] is None
 
 
 def test_hint_terms_come_first_in_the_prompt():
     client, fake = client_for()
-    post_audio(client, terms_hint="ticagrelor, ramipril")
+    post_audio(client, terms_hint="ticagrelor, ramipril", use_vocabulary="true")
     prompt = fake.calls[0]["prompt"]
     assert prompt.index("ticagrelor") < prompt.index("metformin")
 

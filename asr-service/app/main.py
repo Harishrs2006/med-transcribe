@@ -60,7 +60,7 @@ def create_app(settings: Settings | None = None, transcriber: Transcriber | None
     async def transcribe(
         file: Annotated[UploadFile, File(description="Audio recording")],
         language: Annotated[str | None, Form()] = None,
-        use_vocabulary: Annotated[bool, Form()] = True,
+        use_vocabulary: Annotated[bool | None, Form(description="Send the term list as the model prompt (default: server setting, off)")] = None,
         correct: Annotated[bool, Form()] = True,
         terms_hint: Annotated[str | None, Form(description="Extra terms, comma separated, listed first")] = None,
     ):
@@ -82,11 +82,8 @@ def create_app(settings: Settings | None = None, transcriber: Transcriber | None
                 raise HTTPException(400, "The file is empty")
 
             extra = split_terms(terms_hint)
-            prompt = (
-                build_initial_prompt(terms, extra=extra, max_chars=settings.prompt_max_chars)
-                if use_vocabulary
-                else None
-            )
+            use_prompt = settings.use_prompt if use_vocabulary is None else use_vocabulary
+            prompt = build_initial_prompt(terms, extra=extra, max_chars=settings.prompt_max_chars) if use_prompt else None
 
             async with busy:
                 result = await run_in_threadpool(
@@ -107,7 +104,7 @@ def create_app(settings: Settings | None = None, transcriber: Transcriber | None
                 "language_probability": result.language_probability,
                 "duration": result.duration,
                 "model": result.model,
-                "vocabulary_used": use_vocabulary,
+                "vocabulary_used": use_prompt,
                 "text": " ".join(s["text"] for s in segments),
                 "segments": segments,
                 "corrections": corrections,

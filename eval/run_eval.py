@@ -3,6 +3,7 @@
 For each selected consultation the doctor and patient tracks are transcribed three ways:
 
   plain      Whisper with no help
+  plain+fix  the plain output plus the logged spelling corrections (the shipped default)
   vocab      Whisper with the medical vocabulary as its initial prompt
   vocab+fix  the vocab output plus the logged spelling corrections
 
@@ -51,7 +52,7 @@ RAW = "https://raw.githubusercontent.com/babylonhealth/primock57/main"
 LISTING = "https://api.github.com/repos/babylonhealth/primock57/contents/audio"
 
 FILLERS = {"um", "uh", "erm", "er", "mm", "hmm", "mhm", "mmm", "uhm", "ah"}
-VARIANTS = ("plain", "vocab", "vocab+fix")
+VARIANTS = ("plain", "plain+fix", "vocab", "vocab+fix")
 
 
 def fetch(url: str, dest: Path) -> None:
@@ -162,18 +163,19 @@ def main() -> None:
                 text, seconds = transcribe_track(transcriber, audio, variant, prompt, args.model)
                 hypotheses[variant] = text
                 decode_seconds[variant] += seconds
-            fixed, changes = lexicon.correct(hypotheses["vocab"])
-            hypotheses["vocab+fix"] = fixed
+            hypotheses["plain+fix"], plain_changes = lexicon.correct(hypotheses["plain"])
+            hypotheses["vocab+fix"], changes = lexicon.correct(hypotheses["vocab"])
 
-            row = {"track": name, "reference_words": len(reference.split()), "corrections": [c.to_dict() for c in changes]}
+            row = {"track": name, "reference_words": len(reference.split()), "corrections": [c.to_dict() for c in plain_changes], "corrections_vocab": [c.to_dict() for c in changes], "hyp_words": {}}
             for variant in VARIANTS:
                 hyp = normalise(hypotheses[variant])
+                row["hyp_words"][variant] = len(hyp.split())
                 found, total = term_recall(reference, hyp, terms)
                 row[variant] = {"wer": jiwer.wer(reference, hyp), "terms_found": found, "terms_total": total}
             with wave_open(audio) as seconds_of_audio:
                 audio_seconds += seconds_of_audio
             tracks.append(row)
-            print(f"  {name}: " + "  ".join(f"{v} WER {row[v]['wer']:.3f}" for v in VARIANTS) + f"  terms {row['plain']['terms_found']}/{row['plain']['terms_total']} -> {row['vocab+fix']['terms_found']}/{row['vocab+fix']['terms_total']}")
+            print(f"  {name}: " + "  ".join(f"{v} WER {row[v]['wer']:.3f}" for v in VARIANTS) + f"  terms {row['plain']['terms_found']}/{row['plain']['terms_total']} -> {row['plain+fix']['terms_found']}/{row['plain+fix']['terms_total']}")
 
     summary = {}
     ref_words = sum(t["reference_words"] for t in tracks)
@@ -201,6 +203,7 @@ def main() -> None:
         "speed_x_realtime": round(audio_seconds / decode_seconds["vocab"], 2) if decode_seconds["vocab"] else None,
         "summary": summary,
         "total_corrections": sum(len(t["corrections"]) for t in tracks),
+        "total_corrections_vocab": sum(len(t["corrections_vocab"]) for t in tracks),
         "tracks_detail": tracks,
         "dataset": "PriMock57 (CC BY 4.0), https://github.com/babylonhealth/primock57",
     }

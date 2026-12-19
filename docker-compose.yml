@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: asr-service/Dockerfile
     environment:
-      WHISPER_MODEL: ${WHISPER_MODEL:-base.en}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small.en}
       WHISPER_COMPUTE_TYPE: int8
     volumes:
       - models:/models

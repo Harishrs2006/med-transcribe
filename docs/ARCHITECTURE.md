@@ -27,8 +27,8 @@ Three programs, each testable on its own:
    name) to confirm it is wav, mp3, ogg, flac, m4a or webm, enforces the size limit, saves it under a random name
    outside any public folder, and creates a row with status `queued`. It answers `202` straight away.
 2. The **worker** (in the API process) takes the oldest queued recording, marks it `processing`, and sends the file to
-   the speech service together with a list of terms: the patient's medicines first, then anything typed in.
-3. The speech service transcribes with the medical term list as Whisper's initial prompt. Whisper sometimes returns one
+   the speech service together with a list of terms: the patient's medicines first, then anything typed in; these are used to correct spellings, and as the prompt only if that option is on.
+3. The speech service transcribes the audio (the medical term list can optionally be sent as Whisper's initial prompt, but that is off by default because it did not help reliably). Whisper sometimes returns one
    very long block, so word timings are used to cut it into sentence-sized lines (`split_by_words`), which keeps click-to-play
    and editing usable. It then fixes near-miss spellings and returns the lines plus a list of every correction
    (text, position, score).

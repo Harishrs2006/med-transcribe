@@ -17,7 +17,6 @@ async function transcribeFile({ asrUrl, filePath, mime, language, termsHint, tim
   form.append("file", await fs.openAsBlob(filePath, { type: mime || "application/octet-stream" }), "recording");
   if (language) form.append("language", language);
   if (termsHint) form.append("terms_hint", termsHint);
-  form.append("use_vocabulary", "true");
   form.append("correct", "true");
 
   let response;

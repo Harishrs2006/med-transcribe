@@ -14,9 +14,10 @@ def _flag(name: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    # Whisper model name. "base.en" is fast on a CPU; "small" or "small.en" is more accurate
-    # and slower; a model without ".en" is needed for Hindi, Kannada and other languages.
-    model: str = "base.en"
+    # Whisper model name. "small.en" was the most accurate in the evaluation and still runs about
+    # 5x faster than real time on a laptop CPU; "base.en" is faster and less accurate; a model
+    # without ".en" (for example "small") is needed for Hindi, Kannada and other languages.
+    model: str = "small.en"
     device: str = "cpu"
     compute_type: str = "int8"
     cpu_threads: int = 0  # 0 lets the library choose
@@ -26,6 +27,10 @@ class Settings:
     prompt_max_chars: int = 700
     min_correction_score: float = 88.0
     vad_filter: bool = True
+    # Sending the medical term list as Whisper's prompt was measured and did not help reliably:
+    # with small.en it lowered term recall and, on one track, made the model skip the start of a
+    # reply. It is off by default and can be turned on per request or here.
+    use_prompt: bool = False
 
     @property
     def max_audio_bytes(self) -> int:
@@ -45,6 +50,7 @@ class Settings:
             prompt_max_chars=int(os.getenv("PROMPT_MAX_CHARS", defaults.prompt_max_chars)),
             min_correction_score=float(os.getenv("MIN_CORRECTION_SCORE", defaults.min_correction_score)),
             vad_filter=_flag("VAD_FILTER", defaults.vad_filter),
+            use_prompt=_flag("USE_VOCABULARY_PROMPT", defaults.use_prompt),
         )
 
     def terms_file(self) -> Path | None:

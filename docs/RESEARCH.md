@@ -36,17 +36,23 @@ ordinary words:
 - Language-model post-processing of the transcript has been reported to help with medical terms and acronyms
   ([CEUR workshop paper](https://ceur-ws.org/Vol-3900/Paper14.pdf)).
 
-Design choices that follow:
+Design choices that followed, and what the measurements then did to them:
 
-1. A medical term list is sent to Whisper as its initial prompt (`asr-service/app/medical_terms.py`). Terms the
-   user supplies (a patient's medicines) go first, because the prompt can only hold about 150 tokens.
-2. A second, cheaper step fixes near-miss spellings after transcription. It only touches words that are **not**
-   normal English (checked with a word-frequency table), so "hypertensive" is never changed to "hypertension".
-   Every change is stored with its position and can be undone in the interface.
-3. The evaluation reports **two** numbers: word error rate and medical-term recall.
+1. **Planned:** send a medical term list to Whisper as its initial prompt (`asr-service/app/medical_terms.py`), with terms the
+   user supplies (a patient's medicines) first, because the prompt only holds about 150 tokens.
+   **Outcome:** measured on PriMock57, this did not help reliably. With `small.en` it lowered term recall (81 to 78 of 92) and
+   on one track the model skipped about 90 words of a reply. So it is **off by default** and kept as an option
+   ([EVALUATION.md](EVALUATION.md)).
+2. A second, cheaper step fixes near-miss spellings after transcription. It only touches words that are **not** normal English
+   (checked with a word-frequency table), so "hypertensive" is never changed to "hypertension". Every change is stored with its
+   position and can be undone in the interface. **Outcome:** it never made a track worse, but its effect is small (one
+   correction with `small.en`). It stays on.
+3. The evaluation reports **two** numbers, word error rate and medical-term recall, because one hides the other.
+4. The larger `small.en` model beat `base.en` clearly (15.8% against 17.6% WER; 82 against 72 of 92 terms with the fix), so it
+   is now the default.
 
 Not found: any study that tests the prompt trick against drug-name error rates on a named clinical dataset.
-The evidence for it here is indirect, which is why this project measures it on PriMock57.
+The evidence for it here was indirect, which is why this project measured it on PriMock57. The measurement did not support it.
 
 ## 3. Test data
 

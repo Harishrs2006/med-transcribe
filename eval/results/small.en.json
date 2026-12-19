@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-19",
+  "model": "small.en",
+  "compute_type": "int8",
+  "hardware": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel (Windows), CPU only",
+  "consultations": [
+    "day1_consultation01",
+    "day1_consultation10",
+    "day2_consultation05",
+    "day3_consultation04",
+    "day4_consultation04",
+    "day5_consultation03"
+  ],
+  "tracks": 12,
+  "audio_minutes": 110.6,
+  "reference_words": 9345,
+  "decode_seconds": {
+    "plain": 63823.4,
+    "vocab": 1375.9
+  },
+  "speed_x_realtime": 4.82,
+  "summary": {
+    "plain": {
+      "wer": 0.1582664526484751,
+      "term_recall": 0.8804347826086957,
+      "terms_found": 81,
+      "terms_total": 92
+    },
+    "plain+fix": {
+      "wer": 0.15815944355270198,
+      "term_recall": 0.8913043478260869,
+      "terms_found": 82,
+      "terms_total": 92
+    },
+    "vocab": {
+      "wer": 0.16115569823434991,
+      "term_recall": 0.8478260869565217,
+      "terms_found": 78,
+      "terms_total": 92
+    },
+    "vocab+fix": {
+      "wer": 0.1608346709470305,
+      "term_recall": 0.8804347826086957,
+      "terms_found": 81,
+      "terms_total": 92
+    }
+  },
+  "total_corrections": 1,
+  "total_corrections_vocab": 3,
+  "tracks_detail": [
+    {
+      "track": "day1_consultation01_doctor",
+      "reference_words": 881,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 830,
+        "plain+fix": 830,
+        "vocab": 839,
+        "vocab+fix": 839
+      },
+      "plain": {
+        "wer": 0.15891032917139614,
+        "terms_found": 12,
+        "terms_total": 13
+      },
+      "plain+fix": {
+        "wer": 0.15891032917139614,
+        "terms_found": 12,
+        "terms_total": 13
+      },
+      "vocab": {
+        "wer": 0.14642451759364358,
+        "terms_found": 11,
+        "terms_total": 13
+      },
+      "vocab+fix": {
+        "wer": 0.14642451759364358,
+        "terms_found": 11,
+        "terms_total": 13
+      }
+    },
+    {
+      "track": "day1_consultation01_patient",
+      "reference_words": 438,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 418,
+        "plain+fix": 418,
+        "vocab": 414,
+        "vocab+fix": 414
+      },
+      "plain": {
+        "wer": 0.16210045662100456,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "plain+fix": {
+        "wer": 0.16210045662100456,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab": {
+        "wer": 0.1643835616438356,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab+fix": {
+        "wer": 0.1643835616438356,
+        "terms_found": 4,
+        "terms_total": 4
+      }
+    },
+    {
+      "track": "day1_consultation10_doctor",
+      "reference_words": 1045,
+      "corrections": [
+        {
+          "original": "trimethopyrin",
+          "replacement": "trimethoprim",
+          "start": 3700,
+          "end": 3713,
+          "score": 88.0
+        }
+      ],
+      "corrections_vocab": [
+        {
+          "original": "trimethoprine",
+          "replacement": "trimethoprim",
+          "start": 3878,
+          "end": 3891,
+          "score": 88.0
+        }
+      ],
+      "hyp_words": {
+        "plain": 895,
+        "plain+fix": 895,
+        "vocab": 930,
+        "vocab+fix": 930
+      },
+      "plain": {
+        "wer": 0.2555023923444976,
+        "terms_found": 6,
+        "terms_total": 8
+      },
+      "plain+fix": {
+        "wer": 0.2545454545454545,
+        "terms_found": 7,
+        "terms_total": 8
+      },
+      "vocab": {
+        "wer": 0.22679425837320574,
+        "terms_found": 6,
+        "terms_total": 8
+      },
+      "vocab+fix": {
+        "wer": 0.22583732057416267,
+        "terms_found": 7,
+        "terms_total": 8
+      }
+    },
+    {
+      "track": "day1_consultation10_patient",
+      "reference_words": 756,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 688,
+        "plain+fix": 688,
+        "vocab": 684,
+        "vocab+fix": 684
+      },
+      "plain": {
+        "wer": 0.18915343915343916,
+        "terms_found": 0,
+        "terms_total": 3
+      },
+      "plain+fix": {
+        "wer": 0.18915343915343916,
+        "terms_found": 0,
+        "terms_total": 3
+      },
+      "vocab": {
+        "wer": 0.19973544973544974,
+        "terms_found": 0,
+        "terms_total": 3
+      },
+      "vocab+fix": {
+        "wer": 0.19973544973544974,
+        "terms_found": 0,
+        "terms_total": 3
+      }
+    },
+    {
+      "track": "day2_consultation05_doctor",
+      "reference_words": 1329,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 1263,
+        "plain+fix": 1263,
+        "vocab": 1255,
+        "vocab+fix": 1255
+      },
+      "plain": {
+        "wer": 0.1361926260346125,
+        "terms_found": 12,
+        "terms_total": 13
+      },
+      "plain+fix": {
+        "wer": 0.1361926260346125,
+        "terms_found": 12,
+        "terms_total": 13
+      },
+      "vocab": {
+        "wer": 0.14070729872084273,
+        "terms_found": 12,
+        "terms_total": 13
+      },
+      "vocab+fix": {
+        "wer": 0.14070729872084273,
+        "terms_found": 12,
+        "terms_total": 13
+      }
+    },
+    {
+      "track": "day2_consultation05_patient",
+      "reference_words": 508,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 488,
+        "plain+fix": 488,
+        "vocab": 482,
+        "vocab+fix": 482
+      },
+      "plain": {
+        "wer": 0.09055118110236221,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "plain+fix": {
+        "wer": 0.09055118110236221,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "vocab": {
+        "wer": 0.11220472440944881,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "vocab+fix": {
+        "wer": 0.11220472440944881,
+        "terms_found": 7,
+        "terms_total": 7
+      }
+    },
+    {
+      "track": "day3_consultation04_doctor",
+      "reference_words": 774,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 755,
+        "plain+fix": 755,
+        "vocab": 756,
+        "vocab+fix": 756
+      },
+      "plain": {
+        "wer": 0.18087855297157623,
+        "terms_found": 12,
+        "terms_total": 15
+      },
+      "plain+fix": {
+        "wer": 0.18087855297157623,
+        "terms_found": 12,
+        "terms_total": 15
+      },
+      "vocab": {
+        "wer": 0.1744186046511628,
+        "terms_found": 12,
+        "terms_total": 15
+      },
+      "vocab+fix": {
+        "wer": 0.1744186046511628,
+        "terms_found": 12,
+        "terms_total": 15
+      }
+    },
+    {
+      "track": "day3_consultation04_patient",
+      "reference_words": 298,
+      "corrections": [],
+      "corrections_vocab": [
+        {
+          "original": "Hydrocortizone",
+          "replacement": "Hydrocortisone",
+          "start": 326,
+          "end": 340,
+          "score": 92.85714285714286
+        },
+        {
+          "original": "Hydrocortizone",
+          "replacement": "Hydrocortisone",
+          "start": 379,
+          "end": 393,
+          "score": 92.85714285714286
+        }
+      ],
+      "hyp_words": {
+        "plain": 286,
+        "plain+fix": 286,
+        "vocab": 210,
+        "vocab+fix": 210
+      },
+      "plain": {
+        "wer": 0.24161073825503357,
+        "terms_found": 5,
+        "terms_total": 6
+      },
+      "plain+fix": {
+        "wer": 0.24161073825503357,
+        "terms_found": 5,
+        "terms_total": 6
+      },
+      "vocab": {
+        "wer": 0.43288590604026844,
+        "terms_found": 3,
+        "terms_total": 6
+      },
+      "vocab+fix": {
+        "wer": 0.4261744966442953,
+        "terms_found": 5,
+        "terms_total": 6
+      }
+    },
+    {
+      "track": "day4_consultation04_doctor",
+      "reference_words": 568,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 551,
+        "plain+fix": 551,
+        "vocab": 553,
+        "vocab+fix": 553
+      },
+      "plain": {
+        "wer": 0.09507042253521127,
+        "terms_found": 8,
+        "terms_total": 8
+      },
+      "plain+fix": {
+        "wer": 0.09507042253521127,
+        "terms_found": 8,
+        "terms_total": 8
+      },
+      "vocab": {
+        "wer": 0.08626760563380281,
+        "terms_found": 8,
+        "terms_total": 8
+      },
+      "vocab+fix": {
+        "wer": 0.08626760563380281,
+        "terms_found": 8,
+        "terms_total": 8
+      }
+    },
+    {
+      "track": "day4_consultation04_patient",
+      "reference_words": 385,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 382,
+        "plain+fix": 382,
+        "vocab": 381,
+        "vocab+fix": 381
+      },
+      "plain": {
+        "wer": 0.15324675324675324,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "plain+fix": {
+        "wer": 0.15324675324675324,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab": {
+        "wer": 0.16363636363636364,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab+fix": {
+        "wer": 0.16363636363636364,
+        "terms_found": 4,
+        "terms_total": 4
+      }
+    },
+    {
+      "track": "day5_consultation03_doctor",
+      "reference_words": 909,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 865,
+        "plain+fix": 865,
+        "vocab": 875,
+        "vocab+fix": 875
+      },
+      "plain": {
+        "wer": 0.13091309130913092,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "plain+fix": {
+        "wer": 0.13091309130913092,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "vocab": {
+        "wer": 0.12211221122112212,
+        "terms_found": 7,
+        "terms_total": 7
+      },
+      "vocab+fix": {
+        "wer": 0.12211221122112212,
+        "terms_found": 7,
+        "terms_total": 7
+      }
+    },
+    {
+      "track": "day5_consultation03_patient",
+      "reference_words": 1454,
+      "corrections": [],
+      "corrections_vocab": [],
+      "hyp_words": {
+        "plain": 1402,
+        "plain+fix": 1402,
+        "vocab": 1401,
+        "vocab+fix": 1401
+      },
+      "plain": {
+        "wer": 0.12861072902338377,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "plain+fix": {
+        "wer": 0.12861072902338377,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab": {
+        "wer": 0.1279229711141678,
+        "terms_found": 4,
+        "terms_total": 4
+      },
+      "vocab+fix": {
+        "wer": 0.1279229711141678,
+        "terms_found": 4,
+        "terms_total": 4
+      }
+    }
+  ],
+  "dataset": "PriMock57 (CC BY 4.0), https://github.com/babylonhealth/primock57"
+}
